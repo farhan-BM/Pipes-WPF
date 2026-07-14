@@ -12,6 +12,10 @@ public partial class MainWindow : Window
     private const double ZigZagVertSpacing = 35;
     private const double ZigZagHorizSpacing = 40;
 
+    private record TubeInfo(int Col, int Row, Ellipse Element);
+
+    private readonly List<TubeInfo> _tubes = [];
+
     public MainWindow()
     {
         InitializeComponent();
@@ -35,6 +39,8 @@ public partial class MainWindow : Window
 
         bool isZigZag = ZigZagMode.IsChecked == true;
 
+        CoordDisplay.Text = "\u2014";
+        _tubes.Clear();
         EmptyMessage.Visibility = Visibility.Collapsed;
         TubeGrid.Children.Clear();
         TubeGrid.RowDefinitions.Clear();
@@ -51,6 +57,7 @@ public partial class MainWindow : Window
         TubeGrid.Children.Clear();
         TubeGrid.RowDefinitions.Clear();
         TubeGrid.ColumnDefinitions.Clear();
+        CoordDisplay.Text = "\u2014";
         EmptyMessage.Visibility = Visibility.Visible;
     }
 
@@ -70,16 +77,7 @@ public partial class MainWindow : Window
         {
             for (int col = 0; col < x; col++)
             {
-                var ellipse = new Ellipse
-                {
-                    Width = TubeSize - TubeSpacing,
-                    Height = TubeSize - TubeSpacing,
-                    Stroke = new SolidColorBrush(Color.FromRgb(85, 85, 85)),
-                    StrokeThickness = 2.0,
-                    HorizontalAlignment = HorizontalAlignment.Center,
-                    VerticalAlignment = VerticalAlignment.Center,
-                    ToolTip = $"X: {col + 1}, Y: {row + 1}",
-                };
+                var ellipse = MakeEllipse(col, row);
 
                 Grid.SetRow(ellipse, row);
                 Grid.SetColumn(ellipse, col);
@@ -114,16 +112,7 @@ public partial class MainWindow : Window
                 for (int row = 0; row < y; row++)
                 {
                     double yPos = row * vSpacing + yOffset;
-
-                    var ellipse = new Ellipse
-                    {
-                        Width = diameter,
-                        Height = diameter,
-                        Stroke = new SolidColorBrush(Color.FromRgb(85, 85, 85)),
-                        StrokeThickness = 2.0,
-                        ToolTip = $"X: {col + 1}, Y: {row + 1}",
-                    };
-
+                    var ellipse = MakeEllipse(col, row);
                     Canvas.SetLeft(ellipse, xPos);
                     Canvas.SetTop(ellipse, yPos);
                     canvas.Children.Add(ellipse);
@@ -140,16 +129,7 @@ public partial class MainWindow : Window
                 for (int col = 0; col < x; col++)
                 {
                     double xPos = col * hSpacing + xOffset;
-
-                    var ellipse = new Ellipse
-                    {
-                        Width = diameter,
-                        Height = diameter,
-                        Stroke = new SolidColorBrush(Color.FromRgb(85, 85, 85)),
-                        StrokeThickness = 2.0,
-                        ToolTip = $"X: {col + 1}, Y: {row + 1}",
-                    };
-
+                    var ellipse = MakeEllipse(col, row);
                     Canvas.SetLeft(ellipse, xPos);
                     Canvas.SetTop(ellipse, yPos);
                     canvas.Children.Add(ellipse);
@@ -158,5 +138,54 @@ public partial class MainWindow : Window
         }
 
         TubeGrid.Children.Add(canvas);
+    }
+
+    private Ellipse MakeEllipse(int col, int row)
+    {
+        var ellipse = new Ellipse
+        {
+            Width = TubeSize - TubeSpacing,
+            Height = TubeSize - TubeSpacing,
+            Fill = Brushes.Transparent,
+            Stroke = new SolidColorBrush(Color.FromRgb(85, 85, 85)),
+            StrokeThickness = 2.0,
+            ToolTip = $"X: {col + 1}, Y: {row + 1}",
+        };
+
+        var colCopy = col;
+        var rowCopy = row;
+
+        ellipse.MouseEnter += (_, _) =>
+        {
+            CoordDisplay.Text = $"X: {colCopy + 1}   Y: {rowCopy + 1}";
+        };
+
+        ellipse.MouseDown += (_, _) =>
+        {
+            ApplyOperation(colCopy, rowCopy);
+        };
+
+        _tubes.Add(new TubeInfo(col, row, ellipse));
+        return ellipse;
+    }
+
+    private void ApplyOperation(int clickCol, int clickRow)
+    {
+        foreach (var tube in _tubes)
+        {
+            bool match = false;
+
+            if (UpOp.IsChecked == true)
+                match = tube.Col == clickCol && tube.Row < clickRow;
+            else if (DownOp.IsChecked == true)
+                match = tube.Col == clickCol && tube.Row > clickRow;
+            else if (LeftOp.IsChecked == true)
+                match = tube.Row == clickRow && tube.Col < clickCol;
+            else if (RightOp.IsChecked == true)
+                match = tube.Row == clickRow && tube.Col > clickCol;
+
+            if (match)
+                tube.Element.Opacity = 0.12;
+        }
     }
 }

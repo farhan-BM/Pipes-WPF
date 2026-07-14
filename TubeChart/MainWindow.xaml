@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TubeChart"
         mc:Ignorable="d"
-        Title="Tube Chart" Height="600" Width="900"
+        Title="Tube Chart" Height="600" Width="1100"
         WindowStartupLocation="CenterScreen"
         Background="#F5F5F5"
         FontFamily="Segoe UI">
@@ -16,72 +16,126 @@
             <Setter Property="Foreground" Value="#333"/>
             <Setter Property="BorderBrush" Value="#CCC"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontSize" Value="18"/>
-            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="6,4"/>
             <Setter Property="CaretBrush" Value="#333"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Width" Value="90"/>
+            <Setter Property="Height" Value="34"/>
         </Style>
-        <Style TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#555"/>
-            <Setter Property="FontSize" Value="16"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+        <Style TargetType="TextBlock" x:Key="SectionTitle">
+            <Setter Property="Foreground" Value="#333"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
         </Style>
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#0D7377"/>
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Padding" Value="24,0"/>
+            <Setter Property="Height" Value="36"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
         <Style TargetType="RadioButton">
-            <Setter Property="Foreground" Value="#555"/>
-            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="FontSize" Value="14"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,0,16,0"/>
         </Style>
     </Window.Resources>
 
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="260"/>
+        </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="0" Background="White" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="20,16">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="Tube Chart Generator" FontSize="22" FontWeight="Bold" Foreground="#222" VerticalAlignment="Center" Margin="0,0,40,0"/>
-
-                <TextBlock Text="X" Margin="0,0,4,0"/>
-                <TextBox x:Name="XInput" Text="10" Margin="0,0,20,0"/>
-
-                <TextBlock Text="Y" Margin="0,0,4,0"/>
-                <TextBox x:Name="YInput" Text="10" Margin="0,0,20,0"/>
-
-                <RadioButton x:Name="GridMode" Content="Grid" IsChecked="True" GroupName="ChartMode"/>
-                <RadioButton x:Name="ZigZagMode" Content="Zig-Zag" GroupName="ChartMode"/>
-                <RadioButton x:Name="ZigZagHori" Content="H" GroupName="ZigDir" IsChecked="True" Margin="0,0,4,0" FontSize="14"/>
-                <RadioButton x:Name="ZigZagVerti" Content="V" GroupName="ZigDir" FontSize="14"/>
-                <TextBlock Text="Dir" Margin="0,0,16,0" FontSize="14" Foreground="#999"/>
-
-                <Button x:Name="GenerateBtn" Content="Generate" Click="GenerateBtn_Click"/>
-                <Button x:Name="ResetBtn" Content="Reset" Click="ResetBtn_Click" Background="#D32F2F" Margin="12,0,0,0"/>
-            </StackPanel>
-        </Border>
-
-        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#F5F5F5" Padding="20">
+        <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="#F5F5F5" Padding="20">
             <Grid>
                 <Grid x:Name="TubeGrid" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
         </ScrollViewer>
 
-        <TextBlock x:Name="EmptyMessage" Grid.Row="1"
-                   Text="Enter X and Y values, then click Generate"
-                   FontSize="20" Foreground="#999"
+        <Border Grid.Column="1" Background="White" BorderBrush="#E0E0E0" BorderThickness="1,0,0,0" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0">
+                    <TextBlock Text="Tube Chart" FontSize="20" FontWeight="Bold" Foreground="#222" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Chart Size" Style="{StaticResource SectionTitle}"/>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="X" FontSize="12" Foreground="#888" Margin="0,0,0,2"/>
+                            <TextBox x:Name="XInput" Text="10"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="×" FontSize="18" Foreground="#999" VerticalAlignment="Center" Margin="8,12,8,0"/>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Y" FontSize="12" Foreground="#888" Margin="0,0,0,2"/>
+                            <TextBox x:Name="YInput" Text="10"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Layout" Style="{StaticResource SectionTitle}"/>
+                    <RadioButton x:Name="GridMode" Content="Grid" GroupName="ChartMode" IsChecked="True" Margin="0,0,0,6"/>
+                    <RadioButton x:Name="ZigZagMode" Content="Zig-Zag" GroupName="ChartMode" Margin="0,0,0,4"/>
+                    <StackPanel Orientation="Horizontal" Margin="16,0,0,12">
+                        <RadioButton x:Name="ZigZagHori" Content="Horizontal" GroupName="ZigDir" IsChecked="True" Margin="0,0,12,0"/>
+                        <RadioButton x:Name="ZigZagVerti" Content="Vertical" GroupName="ZigDir"/>
+                    </StackPanel>
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" x:Name="GenerateBtn" Content="Generate" Click="GenerateBtn_Click" Background="#0D7377"/>
+                        <TextBlock Grid.Column="1" Width="8"/>
+                        <Button Grid.Column="2" x:Name="ResetBtn" Content="Reset" Click="ResetBtn_Click" Background="#D32F2F"/>
+                    </Grid>
+
+                    <Border Background="#F0F4F4" BorderBrush="#D0DCDC" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock Text="Selected Tube" FontSize="13" FontWeight="SemiBold" Foreground="#555" Margin="0,0,0,6"/>
+                            <Border Background="White" BorderBrush="#CCC" BorderThickness="1" CornerRadius="4" Padding="10" Height="44">
+                                <TextBlock x:Name="CoordDisplay" Text="—" FontSize="18" FontWeight="Bold" Foreground="#0D7377" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Operation" Style="{StaticResource SectionTitle}"/>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <RadioButton Grid.Row="0" Grid.Column="0" x:Name="UpOp" Content="Up" GroupName="Operation" IsChecked="True" Margin="0,0,0,4"/>
+                        <RadioButton Grid.Row="0" Grid.Column="1" x:Name="DownOp" Content="Down" GroupName="Operation" Margin="0,0,0,4"/>
+                        <RadioButton Grid.Row="1" Grid.Column="0" x:Name="LeftOp" Content="Left" GroupName="Operation"/>
+                        <RadioButton Grid.Row="1" Grid.Column="1" x:Name="RightOp" Content="Right" GroupName="Operation"/>
+                    </Grid>
+                    <TextBlock Text="Click a tube to apply" FontSize="11" Foreground="#AAA" Margin="0,0,0,8"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="1" Text="Hover over a tube to see its coordinates" FontSize="12" Foreground="#AAA" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,8"/>
+            </Grid>
+        </Border>
+
+        <TextBlock x:Name="EmptyMessage" Grid.Column="0"
+                   Text="Set values and click Generate" FontSize="20" Foreground="#999"
                    HorizontalAlignment="Center" VerticalAlignment="Center"
                    Visibility="Visible"/>
     </Grid>
