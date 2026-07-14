@@ -1,0 +1,28 @@
+# Visual Studio / MSBuild / .NET
+.vs/
+[Dd]ebug/
+[Rr]elease/
+bin/
+obj/
+
+# Visual Studio Code
+.vscode/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Python (since requirements.txt is present, user might have virtual envs)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/

@@ -1,0 +1,5 @@
+you are taking it wrong i mean like there are 2 options for creating the charts 
+first as before and second is use zig zag pattern to create the charts. 
+this zig zag pattern will reduce the spaces between the tubes if we are stacking straight 
+and also remove the numbers you are putting in row and column 
+i want coordinates of the individual tube on hover 
